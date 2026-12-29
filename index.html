@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>MyLife — Şəxsi İnkişaf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--side:#0a1122;--card:#0f1a30;--card2:#142241;--line:#1e2d50;--txt:#f1f5ff;--mut:#8a9ac2;--acc:#3b82f6;--acc2:#60a5fa;--deep:#1e3a8a;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.45}
+body{background:radial-gradient(1200px 600px at 85% -10%,#16306a55,transparent),var(--bg);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc2)}
+#side{position:fixed;inset:0 auto 0 0;width:248px;background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;overflow-y:auto;z-index:30;transition:transform .25s}
+#nav{display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;padding:0 10px 20px}
+.logo b{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--deep));display:grid;place-items:center;font-size:18px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--mut);cursor:pointer;border:0;background:none;text-align:left;width:100%;font-weight:500}
+.nav:hover{background:var(--card);color:var(--txt)}
+.nav.on{background:linear-gradient(90deg,#1e3a8a,#1e3a8a44);color:#fff;box-shadow:inset 3px 0 0 var(--acc2)}
+.nav i{font-style:normal;width:22px;text-align:center}
+#wrap{margin-left:248px;min-height:100vh}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:16px 28px;background:#060a14d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#top h1{font-size:20px;font-weight:700;flex:1}
+#burger{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;font-size:18px;cursor:pointer}
+#main{padding:24px 28px 80px;max-width:1200px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:linear-gradient(180deg,var(--card),#0c1629);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{font-size:17px}
+.stat .lbl{color:var(--mut);font-size:13px}
+.stat .val{font-size:24px;font-weight:800;margin-top:4px}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+.sec h2{font-size:17px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.f1{flex:1;min-width:0}
+.btn{background:var(--acc);border:0;color:#fff;padding:10px 16px;border-radius:11px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-block}
+.btn:hover{background:#2563eb}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{background:var(--card2)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.ib{background:none;border:0;cursor:pointer;color:var(--mut);padding:4px 6px;border-radius:8px;font-size:15px}
+.ib:hover{background:var(--card2);color:var(--txt)}
+.bar{height:8px;background:#0a1224;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .4s}
+.bar.over>div{background:linear-gradient(90deg,#dc2626,#f87171)}
+.bar.okb>div{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.mut{color:var(--mut);font-size:13px}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--card2);color:var(--acc2);border:1px solid var(--line)}
+.b-ok{color:#4ade80;background:#14532d55;border-color:#166534}
+.b-bad{color:#f87171;background:#7f1d1d55;border-color:#991b1b}
+.b-warn{color:#fbbf24;background:#78350f55;border-color:#92400e}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-size:14px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input,select,textarea{background:#0a1224;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;outline:none;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--acc);cursor:pointer}
+.inl{width:auto}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.t{font-weight:600}
+.empty{text-align:center;color:var(--mut);padding:36px 16px;border:1px dashed var(--line);border-radius:var(--r)}
+.dots{display:flex;gap:6px}
+.dot{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#0a1224;cursor:pointer;font-size:11px;color:var(--mut);display:grid;place-items:center;flex:none}
+.dot.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.hero{background:linear-gradient(135deg,#1e3a8a,#0f1a30 75%);border:1px solid #2a4180;border-radius:20px;padding:24px}
+.hero h2{font-size:24px;margin:4px 0 6px}
+.quote{font-style:italic;color:#c7d4f5}
+.pre{white-space:pre-wrap;word-break:break-word}
+.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.now{border-color:var(--acc2)!important;box-shadow:0 0 0 1px var(--acc2)}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;font-size:12px}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+.mbox{background:var(--side);border:1px solid var(--line);border-radius:18px;width:100%;max-width:480px;max-height:90vh;overflow:auto;padding:20px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.fld{margin-bottom:12px}
+.fld>label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:10px;cursor:pointer}
+.mft{display:flex;justify-content:flex-end;gap:8px;margin-top:6px;position:sticky;bottom:-20px;background:var(--side);padding:10px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--card2);border:1px solid var(--acc);padding:12px 18px;border-radius:12px;z-index:60;transition:.3s;box-shadow:0 10px 30px #0009;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{border-color:var(--bad)}
+#ov{display:none}
+@media(max-width:860px){
+ #side{transform:translateX(-100%)}
+ #side.open{transform:none}
+ #ov.on{display:block;position:fixed;inset:0;background:#0009;z-index:25}
+ #wrap{margin-left:0}
+ #burger{display:block}
+ #top{padding:12px 16px}
+ #main{padding:16px 14px 90px}
+ #modal{padding:0;align-items:flex-end}
+ .mbox{border-radius:18px 18px 0 0;max-height:90vh}
+ .stat .val{font-size:20px}
+ .g4{grid-template-columns:1fr 1fr}
+ .hero h2{font-size:20px}
+}
+</style>
+</head>
+<body>
+<aside id="side"><div class="logo"><b>⚡</b>MyLife</div><nav id="nav"></nav><div class="mut" style="margin-top:auto;padding:18px 10px 0">Hər gün 1% daha yaxşı.</div></aside>
+<div id="ov" onclick="menu(false)"></div>
+<div id="wrap"><header id="top"><button id="burger" onclick="menu(true)">☰</button><h1 id="title"></h1></header><main id="main"></main></div>
+<div id="modal" onclick="if(event.target===this)closeModal()"><form id="mf" class="mbox"><div class="mh"><h3 id="mt"></h3><button type="button" class="ib" onclick="closeModal()">✕</button></div><div id="mb"></div><div class="mft"><button type="button" class="btn ghost" onclick="closeModal()">Ləğv et</button><button class="btn">Yadda saxla</button></div></form></div>
+
+<script>
+/* ========== SABİTLƏR ========== */
+const K='mylife_v1';
+const GENRES=['Dram','Komediya','Aksiya','Triller','Elmi-fantastika','Fantastika','Detektiv','Qorxu','Romantik','Tarixi','Cizgi film','Sənədli','Digər'];
+const NCATS=[['startup','💡','Startup ideyaları'],['business','💼','Business'],['it','💻','IT'],['random','🧠','Random thoughts'],['important','📝','Important notes']];
+const QUOTES=['Kiçik addımlar, hər gün — böyük nəticələrin sirri budur.','Bu gün etdiyin seçim sabahkı səni qurur.','İntizam — motivasiya bitəndə də davam etməkdir.','Mükəmməl olmasın, sadəcə bu gün olsun.','Özünü başqaları ilə yox, dünənki özünlə müqayisə et.','Vərdişlər taleyi yazır.','Hər gün ya təcrübədir, ya irəliləyiş.','Planı olmayan gün başqalarının planına xidmət edir.','Yavaş getmək dayanmaqdan yaxşıdır.','Qərar ver. Başla. Davam et.','Bu gün çətin olan, sabah sənin gücün olacaq.','Böyük məqsədlər kiçik gündəlik işlərdən doğulur.'];
+const AYLAR=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+const GUN=['Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə'];
+const GS=['B','Be','Ça','Ç','Ca','C','Ş'];
+const PAGES=[['dash','🏠','Ana səhifə'],['budget','💰','Büdcə'],['goals','🎯','Məqsədlərim'],['habits','📈','Vərdişlər'],['movies','🎬','Kino & Serial'],['books','📚','Kitablar'],['notes','📝','Qeydlər'],['plan','📅','Gündəlik plan'],['health','🏋️','Sağlamlıq & Fitness'],['wish','🛍️','İstəklərim'],['set','⚙️','Ayarlar']];
+
+/* ========== MƏLUMAT ========== */
+const D=()=>({name:'',waterGoal:2.5,budget:{total:0,cats:[],exps:[]},goals:[],habits:[],movies:[],books:[],notes:[],plan:{},health:[],wishes:[]});
+function norm(d){const s=Object.assign(D(),d||{});s.budget=Object.assign(D().budget,s.budget||{});return s}
+let S;try{S=norm(JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=D()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Yadda saxlamaq alınmadı!')}};
+
+/* ========== KÖMƏKÇİLƏR ========== */
+const $=s=>document.querySelector(s);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const addD=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const dd=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const fmtD=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.getDate()+' '+AYLAR[d.getMonth()]+' '+d.getFullYear()};
+const num=n=>(+n||0).toLocaleString('az-AZ',{maximumFractionDigits:2});
+const money=n=>num(n)+' ₼';
+const has=v=>v!==''&&v!=null&&!Number.isNaN(v);
+const pct=(a,b)=>b>0?Math.max(0,Math.min(100,Math.round(a/b*100))):0;
+const bar=(p,c='')=>`<div class="bar ${c}"><div style="width:${p}%"></div></div>`;
+const empty=t=>`<div class="empty">${t}</div>`;
+const stat=(l,v,c,s)=>`<div class="card stat"><div class="lbl">${l}</div><div class="val"${c?` style="color:${c}"`:''}>${v}</div>${s?`<div class="mut" style="margin-top:2px">${s}</div>`:''}</div>`;
+const statL=(pg,...a)=>stat(...a).replace('class="card stat"',`class="card stat" style="cursor:pointer" onclick="go('${pg}')"`);
+const url=u=>/^https?:\/\//i.test(u)?u:'https://'+u;
+let ui={month:today().slice(0,7),pday:today()};
+const tabs=(k,o)=>`<div class="tabs">${o.map(([v,l])=>`<button class="tab ${(ui[k]||'all')===v?'on':''}" onclick="ui.${k}='${v}';render()">${l}</button>`).join('')}</div>`;
+function toast(m,bad){const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),10);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),300)},3000)}
+function srch(k,el){ui[k]=el.value;render();const n=$('#q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+
+/* ========== FORMLAR ========== */
+const FORMS={
+ cats:[{k:'name',l:'Başlıq adı (məs. Nəqliyyat, Yemək, Siqaret)',req:1},{k:'icon',l:'İkon (emoji)',d:'💳'},{k:'limit',l:'Aylıq limit (₼)',t:'number',req:1}],
+ exps:()=>[{k:'catId',l:'Başlıq',t:'select',o:S.budget.cats.map(c=>[c.id,(c.icon||'')+' '+c.name])},{k:'amount',l:'Məbləğ (₼)',t:'number',req:1},{k:'date',l:'Tarix',t:'date',d:today()},{k:'note',l:'Qeyd (istəyə bağlı)'}],
+ goals:[{k:'title',l:'Məqsəd (məs. 2027-də 5000 ₼ yığmaq)',req:1},{k:'term',l:'Müddət',t:'select',o:[['short','Qısamüddətli'],['mid','Ortamüddətli'],['long','Uzunmüddətli']]},{k:'target',l:'Hədəf rəqəm',t:'number',d:100},{k:'current',l:'Hazırkı vəziyyət',t:'number',d:0},{k:'unit',l:'Vahid (₼, kitab, km, %)',d:'₼'},{k:'deadline',l:'Deadline',t:'date'},{k:'status',l:'Status',t:'select',o:[['auto','Avtomatik'],['active','Davam edir'],['paused','Dayandırılıb'],['done','Tamamlandı']]},{k:'note',l:'Qeyd / plan',t:'area'}],
+ habits:[{k:'name',l:'Vərdiş adı (məs. İdman, Su içmək)',req:1},{k:'icon',l:'İkon (emoji)',d:'✅'},{k:'goal',l:'Hədəf streak (gün)',t:'number',d:30}],
+ movies:[{k:'title',l:'Ad',req:1},{k:'type',l:'Növ',t:'select',o:['Film','Serial','Anime','Sənədli']},{k:'genre',l:'Janr',t:'select',o:GENRES},{k:'status',l:'Status',t:'select',o:[['watch','Watchlist'],['watching','İzləyirəm'],['watched','Watched']]},{k:'rating',l:'Rating /10',t:'number',min:0,max:10},{k:'fav',l:'⭐ Favorites-ə əlavə et',t:'check'},{k:'notes',l:'Review / Qeyd',t:'area'}],
+ books:[{k:'title',l:'Kitabın adı',req:1},{k:'author',l:'Müəllif'},{k:'status',l:'Status',t:'select',o:[['want','Want to read'],['reading','Currently reading'],['finished','Finished']]},{k:'pages',l:'Səhifə sayı',t:'number'},{k:'page',l:'Hazırkı səhifə',t:'number'},{k:'rating',l:'Qiymətin /10',t:'number',min:0,max:10},{k:'notes',l:'Kitabdan qeydlər / sitatlar',t:'area',rows:6}],
+ notes:[{k:'cat',l:'Kateqoriya',t:'select',o:NCATS.map(c=>[c[0],c[1]+' '+c[2]])},{k:'title',l:'Başlıq',req:1},{k:'body',l:'Məzmun',t:'area',rows:10},{k:'pin',l:'📌 Yuxarıda sabitlə',t:'check'}],
+ plan:[{k:'time',l:'Başlama saatı',t:'time',req:1},{k:'end',l:'Bitmə saatı (istəyə bağlı)',t:'time'},{k:'title',l:'Fəaliyyət (məs. Dərs, Java)',req:1},{k:'tag',l:'Kateqoriya',t:'select',o:['İş','Dərs','İbadət','İdman','Öyrənmə','Şəxsi','Digər']}],
+ health:()=>[{k:'date',l:'Tarix',t:'date',d:today(),req:1},{k:'weight',l:'Çəki (kg)',t:'number'},{k:'water',l:'Su (litr)',t:'number'},{k:'sleep',l:'Yuxu (saat)',t:'number'},{k:'workout',l:'🏋️ Bu gün idman etdim',t:'check'},{k:'wtype',l:'Workout növü (məs. Sinə + Triceps, Qaçış)'},{k:'wmin',l:'Müddət (dəqiqə)',t:'number'}],
+ wishes:[{k:'name',l:'Məhsulun adı',req:1},{k:'price',l:'Qiymət (₼)',t:'number'},{k:'date',l:'Almaq istədiyim tarix',t:'date'},{k:'store',l:'Mağaza və ya yer'},{k:'link',l:'Link'},{k:'prio',l:'Prioritet',t:'select',o:[['1','🔥 Yüksək'],['2','Orta'],['3','Aşağı']],d:'2'},{k:'bought',l:'✅ Alındı',t:'check'}]
+};
+const COL={cats:()=>S.budget.cats,exps:()=>S.budget.exps,goals:()=>S.goals,habits:()=>S.habits,movies:()=>S.movies,books:()=>S.books,notes:()=>S.notes,plan:()=>S.plan[ui.pday]||(S.plan[ui.pday]=[]),health:()=>S.health,wishes:()=>S.wishes};
+const HOOK={
+ exps:e=>{const c=S.budget.cats.find(x=>x.id===e.catId);if(!c)return;const s=catSpent(c.id,(e.date||'').slice(0,7)),l=+c.limit||0;if(!l)return;
+  if(s>l)toast(`⚠️ ${c.name}: limit ${money(s-l)} keçildi!`,1);else if(s>=l*.8)toast(`${c.name}: limitin ${pct(s,l)}%-i istifadə olunub`);else toast(`${c.name} üçün qalıq: ${money(l-s)}`)},
+ books:b=>{if(b.status==='finished'&&!b.fdate)b.fdate=today()},
+ notes:n=>{n.upd=Date.now()}
+};
+function form(title,fields,val,cb){val=val||{};$('#mt').textContent=title;
+ $('#mb').innerHTML=fields.map(f=>{const v=val[f.k]??f.d??'';let i;
+  if(f.t==='select')i=`<select name="${f.k}">${f.o.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`}).join('')}</select>`;
+  else if(f.t==='area')i=`<textarea name="${f.k}" rows="${f.rows||4}">${esc(v)}</textarea>`;
+  else if(f.t==='check')return`<div class="fld"><label class="chk"><input type="checkbox" name="${f.k}"${v?' checked':''}> ${esc(f.l)}</label></div>`;
+  else i=`<input type="${f.t||'text'}" name="${f.k}" value="${esc(v)}"${f.t==='number'?' step="any" inputmode="decimal"':''}${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''}${f.req?' required':''}>`;
+  return`<div class="fld"><label>${esc(f.l)}</label>${i}</div>`}).join('');
+ $('#modal').classList.add('on');
+ $('#mf').onsubmit=e=>{e.preventDefault();const o={},E=$('#mf').elements;fields.forEach(f=>{const el=E[f.k];o[f.k]=f.t==='check'?el.checked:f.t==='number'?(el.value===''?'':+el.value):el.value.trim()});cb(o);save();closeModal();render()};
+}
+function closeModal(){$('#modal').classList.remove('on')}
+function up(k,id,title,preset){const a=COL[k](),it=id?a.find(x=>x.id===id):null,F=typeof FORMS[k]==='function'?FORMS[k]():FORMS[k];
+ form((it?'✏️ ':'➕ ')+title,F,it||preset,o=>{let x=it;
+  if(x)Object.assign(x,o);
+  else if(k==='health'&&(x=a.find(h=>h.date===o.date)))Object.keys(o).forEach(q=>{if(o[q]!==''&&o[q]!==false)x[q]=o[q]});
+  else{x={id:uid(),created:Date.now(),...o};a.push(x)}
+  HOOK[k]&&HOOK[k](x)})}
+function rm(k,id){if(!confirm('Silinsin?'))return;const a=COL[k](),i=a.findIndex(x=>x.id===id);if(i>-1)a.splice(i,1);save();render()}
+
+/* ========== GÖRÜNÜŞLƏR ========== */
+const V={};
+
+/* --- Ana səhifə --- */
+V.dash=()=>{const t=today(),now=new Date(),h=now.getHours(),gr=h<5?'Gecəniz xeyir':h<12?'Sabahınız xeyir':h<18?'Günortanız xeyir':'Axşamınız xeyir';
+ const m=t.slice(0,7),sp=spent(m),tot=+S.budget.total||0,P=(S.plan[t]||[]).slice().sort((a,b)=>a.time.localeCompare(b.time)),hd=S.habits.filter(x=>x.done?.[t]).length;
+ const G=S.goals.filter(g=>['active','late'].includes(gStatus(g))).slice(0,4),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
+ const yp=Math.round(doy/((now.getFullYear()%4===0)?366:365)*100),wt=+(S.health.find(x=>x.date===t)?.water)||0;
+ return `<div class="hero"><div class="mut" style="color:#c7d4f5">${GUN[now.getDay()]}, ${fmtD(t)}</div><h2>${gr}${S.name?', '+esc(S.name):''} 👋</h2><div class="quote">“${QUOTES[doy%QUOTES.length]}”</div><div class="mut" style="margin-top:14px;color:#c7d4f5">${now.getFullYear()}-ci ilin ${yp}%-i keçib</div>${bar(yp)}</div>
+ <div class="g4" style="margin-top:14px">
+ ${statL('budget','💰 Bu ay qalıq',money(tot-sp),tot-sp<0?'var(--bad)':'',tot?pct(sp,tot)+'% xərclənib':'Büdcəni təyin et')}
+ ${statL('habits','📈 Vərdişlər',hd+'/'+S.habits.length,'',S.habits.length?'bu gün edildi':'Vərdiş əlavə et')}
+ ${statL('plan','📅 Bu günün planı',P.filter(x=>x.done).length+'/'+P.length,'','tamamlandı')}
+ ${statL('health','💧 Su bu gün',num(wt)+' L','','Hədəf: '+(S.waterGoal||2.5)+' L')}
+ </div>
+ <div class="grid" style="margin-top:14px">
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>📅 Bu gün</h2><button class="btn sm ghost" onclick="go('plan')">Hamısı →</button></div>${P.length?P.slice(0,7).map(x=>`<div class="row ${x.done?'done':''}" style="padding:7px 0;border-bottom:1px solid var(--line)"><b style="color:var(--acc2);min-width:50px">${x.time}</b><span class="t f1">${esc(x.title)}</span></div>`).join(''):'<div class="mut">Bu gün üçün plan yoxdur.</div>'}</div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2>📈 Vərdişlər</h2><button class="btn sm ghost" onclick="go('habits')">Hamısı →</button></div>${S.habits.map(x=>`<div class="row" style="padding:5px 0;flex-wrap:nowrap"><button class="dot ${x.done?.[t]?'on':''}" onclick="hT('${x.id}','${t}')">${x.done?.[t]?'✓':''}</button><span class="f1">${esc(x.icon||'')} ${esc(x.name)}</span><span class="mut">🔥 ${streak(x)}</span></div>`).join('')||'<div class="mut">Hələ vərdiş yoxdur.</div>'}</div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h2>🎯 Aktiv məqsədlər</h2><button class="btn sm ghost" onclick="go('goals')">Hamısı →</button></div>${G.map(g=>{const p=pct(+g.current||0,+g.target||0);return`<div style="margin-top:10px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="f1">${esc(g.title)}</span><b>${p}%</b></div>${bar(p,gStatus(g)==='late'?'over':'')}</div>`}).join('')||'<div class="mut" style="margin-top:8px">Aktiv məqsəd yoxdur.</div>'}</div>
+ </div>`};
+
+/* --- Büdcə --- */
+const mExps=m=>S.budget.exps.filter(e=>(e.date||'').startsWith(m));
+const catSpent=(id,m)=>mExps(m).filter(e=>e.catId===id).reduce((a,e)=>a+(+e.amount||0),0);
+const spent=m=>mExps(m).reduce((a,e)=>a+(+e.amount||0),0);
+function setTotal(){form('💰 Ümumi aylıq büdcə',[{k:'total',l:'Aylıq ümumi büdcə (₼)',t:'number',req:1}],S.budget,o=>S.budget.total=o.total)}
+function addExp(cid){if(!S.budget.cats.length)return toast('Əvvəlcə başlıq əlavə et (məs. Nəqliyyat)',1);up('exps',null,'Xərc',cid?{catId:cid}:null)}
+function delCat(id){const n=S.budget.exps.filter(e=>e.catId===id).length;if(!confirm('Başlıq silinsin?'+(n?` Ona aid ${n} xərc də silinəcək.`:'')))return;S.budget.cats=S.budget.cats.filter(c=>c.id!==id);S.budget.exps=S.budget.exps.filter(e=>e.catId!==id);save();render()}
+V.budget=()=>{const m=ui.month,B=S.budget,sp=spent(m),lim=B.cats.reduce((a,c)=>a+(+c.limit||0),0),tot=+B.total||0,left=tot-sp;
+ const ex=mExps(m).sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0));
+ return `<div class="row" style="justify-content:space-between;margin-bottom:16px"><input type="month" class="inl" value="${m}" onchange="ui.month=this.value||today().slice(0,7);render()"><div class="row"><button class="btn ghost" onclick="setTotal()">✏️ Ümumi büdcə</button><button class="btn ghost" onclick="up('cats',null,'Başlıq')">+ Başlıq</button><button class="btn" onclick="addExp()">+ Xərc</button></div></div>
+ <div class="g4">${stat('Ümumi büdcə',money(tot))}${stat('Xərclənib',money(sp),'',tot?pct(sp,tot)+'%':'')}${stat('Qalıq',money(left),left<0?'var(--bad)':'var(--ok)')}${stat('Limitlər cəmi',money(lim),tot&&lim>tot?'var(--warn)':'')}</div>
+ ${tot?bar(pct(sp,tot),sp>tot?'over':''):''}
+ ${tot&&lim>tot?`<p class="mut" style="color:var(--warn)">⚠️ Başlıq limitlərinin cəmi ümumi büdcədən ${money(lim-tot)} çoxdur.</p>`:''}
+ <div class="sec"><h2>Başlıqlar və limitlər</h2></div>
+ ${B.cats.length?`<div class="grid">${B.cats.map(c=>{const s=catSpent(c.id,m),l=+c.limit||0,r=l-s;return`<div class="card"><div class="row" style="justify-content:space-between"><div style="font-weight:700;font-size:16px">${esc(c.icon||'💳')} ${esc(c.name)}</div><div><button class="ib" onclick="addExp('${c.id}')" title="Xərc yaz">➕</button><button class="ib" onclick="up('cats','${c.id}','Başlıq')">✏️</button><button class="ib" onclick="delCat('${c.id}')">🗑️</button></div></div>${bar(pct(s,l),s>l?'over':s>=l*.8?'':'okb')}<div class="row" style="justify-content:space-between"><span class="mut">${money(s)} / ${money(l)}</span><b style="color:${r<0?'var(--bad)':'var(--ok)'}">${r<0?'Keçildi: '+money(-r):'Qalıb: '+money(r)}</b></div></div>`}).join('')}</div>`:empty('Hələ başlıq yoxdur. "+ Başlıq" ilə Nəqliyyat, Yemək, Siqaret və s. əlavə et.')}
+ <div class="sec"><h2>${AYLAR[+m.slice(5)-1]||''} xərcləri</h2><span class="mut">${ex.length} əməliyyat</span></div>
+ ${ex.length?`<div class="list">${ex.map(e=>{const c=B.cats.find(x=>x.id===e.catId);return`<div class="item"><div style="font-size:22px">${c?esc(c.icon||'💳'):'❔'}</div><div class="f1"><div class="t">${c?esc(c.name):'Silinmiş başlıq'}${e.note?' <span class="mut">· '+esc(e.note)+'</span>':''}</div><div class="mut">${fmtD(e.date)}</div></div><b style="color:#f87171;white-space:nowrap">−${money(e.amount)}</b><button class="ib" onclick="up('exps','${e.id}','Xərc')">✏️</button><button class="ib" onclick="rm('exps','${e.id}')">🗑️</button></div>`}).join('')}</div>`:empty('Bu ay xərc yazılmayıb.')}`};
+
+/* --- Məqsədlər --- */
+const TERM={short:'Qısamüddətli',mid:'Ortamüddətli',long:'Uzunmüddətli'};
+const GST={active:['Davam edir',''],done:['Tamamlandı ✅','b-ok'],late:['Gecikir','b-bad'],paused:['Dayandırılıb','b-warn']};
+function gStatus(g){if(g.status&&g.status!=='auto')return g.status;if(+g.target>0&&(+g.current||0)>=+g.target)return'done';if(g.deadline&&g.deadline<today())return'late';return'active'}
+function gAdd(id){const g=S.goals.find(x=>x.id===id),v=prompt(`Nə qədər əlavə edilsin? (${g.unit||''})\nAzaltmaq üçün mənfi yaz, məs. -50`);if(v===null||v.trim()==='')return;const was=gStatus(g);g.current=(+g.current||0)+(+v.replace(',','.')||0);save();render();if(was!=='done'&&gStatus(g)==='done')toast('🎉 Təbriklər! Məqsəd tamamlandı: '+g.title)}
+V.goals=()=>{const f=ui.gtab||'all',L=S.goals.filter(g=>f==='all'||g.term===f);
+ return `<div class="row" style="justify-content:space-between">${tabs('gtab',[['all','Hamısı'],['short','Qısa'],['mid','Orta'],['long','Uzun']])}<button class="btn" onclick="up('goals',null,'Məqsəd')" style="margin-bottom:14px">+ Məqsəd</button></div>
+ ${L.length?`<div class="grid">${L.map(g=>{const st=gStatus(g),p=pct(+g.current||0,+g.target||0),dl=g.deadline?dd(today(),g.deadline):null;return`<div class="card">
+ <div class="row" style="justify-content:space-between"><span class="badge">${TERM[g.term]||''}</span><span class="badge ${GST[st][1]}">${GST[st][0]}</span></div>
+ <h3 style="margin:10px 0 2px;font-size:17px">${esc(g.title)}</h3>
+ ${bar(p,st==='done'?'okb':st==='late'?'over':'')}
+ <div class="row" style="justify-content:space-between"><span class="mut">${num(g.current)} / ${num(g.target)} ${esc(g.unit||'')}</span><b>${p}%</b></div>
+ ${g.deadline?`<div class="mut" style="margin-top:6px">📅 ${fmtD(g.deadline)} · ${st==='done'?'tamamlandı':dl>0?dl+' gün qalıb':dl===0?'Bu gün!':Math.abs(dl)+' gün keçib'}</div>`:''}
+ ${g.note?`<div class="mut pre clamp" style="margin-top:6px">${esc(g.note)}</div>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn sm" onclick="gAdd('${g.id}')">+ İrəliləyiş</button><span class="f1"></span><button class="ib" onclick="up('goals','${g.id}','Məqsəd')">✏️</button><button class="ib" onclick="rm('goals','${g.id}')">🗑️</button></div></div>`}).join('')}</div>`:empty('Məqsəd əlavə et: məs. "2027-də 5000 ₼ yığmaq".')}`};
+
+/* --- Vərdişlər --- */
+function streak(h){const d=h.done||{};let c=0,t=new Date();if(!d[ymd(t)])t.setDate(t.getDate()-1);while(d[ymd(t)]){c++;t.setDate(t.getDate()-1)}return c}
+function best(h){const ks=Object.keys(h.done||{}).sort();let b=0,c=0,p=null;ks.forEach(k=>{c=p&&dd(p,k)===1?c+1:1;b=Math.max(b,c);p=k});return b}
+const milestone=s=>{const m=[100,66,30,21,7].find(x=>s>=x);return m?`<span class="badge b-ok">🏅 ${m} gün ardıcıl!</span>`:''};
+function hT(id,d){const h=S.habits.find(x=>x.id===id);h.done=h.done||{};if(h.done[d])delete h.done[d];else h.done[d]=1;save();render();if(h.done[d]&&d===today()){const s=streak(h);if([7,21,30,66,100].includes(s))toast(`🎉 Təbriklər! "${h.name}" — ${s} gün ardıcıl!`)}}
+V.habits=()=>{const t=today(),days=[...Array(7)].map((_,i)=>addD(t,i-6)),n=S.habits.length,dn=S.habits.filter(h=>h.done?.[t]).length;
+ return `<div class="row" style="justify-content:space-between;margin-bottom:16px"><div class="f1" style="min-width:200px"><b>Bu gün: ${dn}/${n} tamamlandı</b>${bar(pct(dn,n),n&&dn===n?'okb':'')}</div><button class="btn" onclick="up('habits',null,'Vərdiş')">+ Vərdiş</button></div>
+ ${n?`<div class="list">${S.habits.map(h=>{const s=streak(h),on=h.done?.[t];return`<div class="card"><div class="row" style="flex-wrap:nowrap"><div style="font-size:28px">${esc(h.icon||'✅')}</div><div class="f1"><div style="font-weight:700;font-size:16px">${esc(h.name)}</div><div class="mut">🔥 ${s} gün ardıcıl · 🏆 Rekord: ${best(h)}${h.goal?' · Hədəf: '+h.goal:''}</div></div><button class="btn ${on?'':'ghost'}" onclick="hT('${h.id}','${t}')">${on?'✓ Edildi':'Bu gün et'}</button></div>
+ ${h.goal?bar(pct(s,+h.goal),s>=+h.goal?'okb':''):''}
+ <div class="row" style="justify-content:space-between;margin-top:8px"><div class="dots">${days.map(d=>`<button class="dot ${h.done?.[d]?'on':''} ${d===t?'now':''}" title="${fmtD(d)}" onclick="hT('${h.id}','${d}')">${GS[new Date(d+'T00:00:00').getDay()]}</button>`).join('')}</div><div class="row" style="gap:4px">${milestone(s)}<button class="ib" onclick="up('habits','${h.id}','Vərdiş')">✏️</button><button class="ib" onclick="rm('habits','${h.id}')">🗑️</button></div></div></div>`}).join('')}</div>`:empty('İdman, su içmək, kitab oxumaq kimi vərdişlər əlavə et.')}`};
+
+/* --- Kino & Serial --- */
+const MST={watch:'Watchlist',watching:'İzləyirəm',watched:'Watched'};
+function mFav(id){const x=S.movies.find(m=>m.id===id);x.fav=!x.fav;save();render()}
+function mWatched(id){const x=S.movies.find(m=>m.id===id),r=prompt('Neçə bal verirsən? (1-10)',has(x.rating)?x.rating:'');if(r===null)return;x.status='watched';if(r.trim()!=='')x.rating=Math.max(0,Math.min(10,+r.replace(',','.')||0));if(ui.pick===id)ui.pick=null;save();render()}
+function pickMovie(){const g=ui.mg,L=S.movies.filter(x=>x.status==='watch'&&(!g||x.genre===g));if(!L.length)return toast('Watchlist boşdur'+(g?' (bu janrda)':''),1);let p;do{p=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&p.id===ui.pick);ui.pick=p.id;render()}
+V.movies=()=>{const f=ui.mtab||'all',q=(ui.mq||'').toLowerCase(),g=ui.mg||'';
+ const L=S.movies.filter(x=>(f==='all'||(f==='fav'?x.fav:x.status===f))&&(!g||x.genre===g)&&(!q||x.title.toLowerCase().includes(q)));
+ const w=S.movies.filter(x=>x.status==='watched'),r=w.filter(x=>has(x.rating)),avg=r.length?(r.reduce((a,x)=>a+ +x.rating,0)/r.length).toFixed(1):'—',pick=ui.pick&&S.movies.find(x=>x.id===ui.pick);
+ return `<div class="g4" style="margin-bottom:16px">${stat('📌 Watchlist',S.movies.filter(x=>x.status==='watch').length)}${stat('✅ Watched',w.length)}${stat('⭐ Favorites',S.movies.filter(x=>x.fav).length)}${stat('Orta rating',avg)}</div>
+ <div class="hero" style="margin-bottom:18px"><div class="row" style="justify-content:space-between"><div><h2 style="font-size:19px">🎲 Növbəti nə izləyim?</h2><div class="mut" style="color:#c7d4f5">Watchlist-dən təsadüfi seçim${g?' · '+esc(g):''}</div></div><button class="btn" onclick="pickMovie()">${pick?'Başqası':'Seç'}</button></div>${pick?`<div class="item" style="margin-top:14px"><div style="font-size:30px">🍿</div><div class="f1"><div class="t" style="font-size:18px">${esc(pick.title)}</div><div class="mut">${esc(pick.type||'')} · ${esc(pick.genre||'')}</div></div><button class="btn sm" onclick="mWatched('${pick.id}')">İzlədim</button></div>`:''}</div>
+ <div class="row" style="justify-content:space-between">${tabs('mtab',[['all','Hamısı'],['watch','Watchlist'],['watching','İzləyirəm'],['watched','Watched'],['fav','⭐ Favorites']])}<button class="btn" style="margin-bottom:14px" onclick="up('movies',null,'Film / Serial')">+ Əlavə et</button></div>
+ <div class="row" style="margin-bottom:14px;flex-wrap:nowrap"><input id="q" class="f1" placeholder="🔍 Axtar..." value="${esc(ui.mq||'')}" oninput="srch('mq',this)"><select class="inl" onchange="ui.mg=this.value;ui.pick=null;render()"><option value="">Bütün janrlar</option>${GENRES.map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}</select></div>
+ ${L.length?`<div class="grid">${L.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="badge ${x.status==='watched'?'b-ok':x.status==='watching'?'b-warn':''}">${MST[x.status]||''}</span><button class="ib" style="font-size:20px" onclick="mFav('${x.id}')">${x.fav?'⭐':'☆'}</button></div><h3 style="margin:8px 0 2px;font-size:17px">${esc(x.title)}</h3><div class="mut">${esc(x.type||'')} · ${esc(x.genre||'')}</div>${has(x.rating)?`<div style="margin-top:8px;font-weight:700;color:var(--warn)">★ ${x.rating}/10</div>`:''}${x.notes?`<div class="mut pre clamp" style="margin-top:8px">${esc(x.notes)}</div>`:''}<div class="row" style="margin-top:12px">${x.status!=='watched'?`<button class="btn sm" onclick="mWatched('${x.id}')">✓ İzlədim</button>`:''}<span class="f1"></span><button class="ib" onclick="up('movies','${x.id}','Film / Serial')">✏️</button><button class="ib" onclick="rm('movies','${x.id}')">🗑️</button></div></div>`).join('')}</div>`:empty('Siyahı boşdur. İzləmək istədiyin filmləri əlavə et 🎬')}`};
+
+/* --- Kitablar --- */
+const BST={want:'Want to read',reading:'Currently reading',finished:'Finished'};
+function bSt(id,st){const b=S.books.find(x=>x.id===id);b.status=st;if(st==='finished'){b.fdate=today();if(+b.pages)b.page=b.pages;const r=prompt('Kitaba neçə bal verirsən? (1-10)',has(b.rating)?b.rating:'');if(r&&r.trim())b.rating=Math.max(0,Math.min(10,+r.replace(',','.')||0));toast('📚 Təbriklər! Daha bir kitab bitdi.')}save();render()}
+function bPage(id){const b=S.books.find(x=>x.id===id),r=prompt('Hansı səhifədəsən?',b.page||'');if(r===null||r.trim()==='')return;b.page=+r||0;save();render();if(+b.pages&&b.page>=+b.pages)toast('Kitabı bitirmisən? "✓ Bitirdim" düyməsini bas.')}
+V.books=()=>{const f=ui.btab||'all',q=(ui.bq||'').toLowerCase(),y=today().slice(0,4),cnt=s=>S.books.filter(b=>b.status===s).length;
+ const L=S.books.filter(b=>(f==='all'||b.status===f)&&(!q||(b.title+' '+(b.author||'')).toLowerCase().includes(q)));
+ return `<div class="g4" style="margin-bottom:16px">${stat('📌 Want to read',cnt('want'))}${stat('📖 Oxuyuram',cnt('reading'))}${stat('✅ Finished',cnt('finished'))}${stat(y+'-ci ildə bitirilən',S.books.filter(b=>b.status==='finished'&&(b.fdate||'').startsWith(y)).length)}</div>
+ <div class="row" style="justify-content:space-between">${tabs('btab',[['all','Hamısı'],['want','Want to read'],['reading','Currently reading'],['finished','Finished']])}<button class="btn" style="margin-bottom:14px" onclick="up('books',null,'Kitab')">+ Kitab</button></div>
+ <div style="margin-bottom:14px"><input id="q" placeholder="🔍 Kitab və ya müəllif..." value="${esc(ui.bq||'')}" oninput="srch('bq',this)"></div>
+ ${L.length?`<div class="grid">${L.map(b=>{const p=pct(+b.page||0,+b.pages||0);return`<div class="card"><div class="row" style="justify-content:space-between"><span class="badge ${b.status==='finished'?'b-ok':b.status==='want'?'b-warn':''}">${BST[b.status]||''}</span>${has(b.rating)?`<b style="color:var(--warn)">★ ${b.rating}/10</b>`:''}</div><h3 style="margin:10px 0 2px;font-size:17px">${esc(b.title)}</h3><div class="mut">${esc(b.author||'')}</div>${b.status==='reading'&&+b.pages?bar(p)+`<div class="mut">səh. ${b.page||0} / ${b.pages} · ${p}%</div>`:''}${b.notes?`<div class="mut pre clamp" style="margin-top:10px;border-left:2px solid var(--acc);padding-left:10px">${esc(b.notes)}</div>`:''}<div class="row" style="margin-top:12px">${b.status==='want'?`<button class="btn sm" onclick="bSt('${b.id}','reading')">📖 Başla</button>`:''}${b.status==='reading'?`<button class="btn sm ghost" onclick="bPage('${b.id}')">Səhifə</button><button class="btn sm" onclick="bSt('${b.id}','finished')">✓ Bitirdim</button>`:''}<span class="f1"></span><button class="ib" onclick="up('books','${b.id}','Kitab')">✏️</button><button class="ib" onclick="rm('books','${b.id}')">🗑️</button></div></div>`}).join('')}</div>`:empty('Oxumaq istədiyin kitabları əlavə et 📚')}`};
+
+/* --- Qeydlər / Second Brain --- */
+V.notes=()=>{const c=ui.ncat||'all',q=(ui.nq||'').toLowerCase();
+ const L=S.notes.filter(n=>(c==='all'||n.cat===c)&&(!q||(n.title+' '+(n.body||'')).toLowerCase().includes(q))).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.upd||b.created||0)-(a.upd||a.created||0));
+ return `<div class="row" style="margin-bottom:12px;flex-wrap:nowrap"><input id="q" class="f1" placeholder="🔍 Qeydlərdə axtar..." value="${esc(ui.nq||'')}" oninput="srch('nq',this)"><button class="btn" onclick="up('notes',null,'Qeyd',{cat:ui.ncat&&ui.ncat!=='all'?ui.ncat:'random'})">+ Qeyd</button></div>
+ ${tabs('ncat',[['all','Hamısı · '+S.notes.length],...NCATS.map(([k,i,l])=>[k,`${i} ${l} · ${S.notes.filter(n=>n.cat===k).length}`])])}
+ ${L.length?`<div class="grid">${L.map(n=>{const ct=NCATS.find(x=>x[0]===n.cat)||['','🗒️','Digər'];return`<div class="card" style="cursor:pointer" onclick="up('notes','${n.id}','Qeyd')"><div class="row" style="justify-content:space-between"><span class="badge">${ct[1]} ${ct[2]}</span><span>${n.pin?'📌':''}<button class="ib" onclick="event.stopPropagation();rm('notes','${n.id}')">🗑️</button></span></div><h3 style="margin:10px 0 6px;font-size:16px">${esc(n.title)}</h3><div class="mut pre clamp">${esc(n.body||'')}</div><div class="mut" style="margin-top:10px;font-size:12px">${fmtD(ymd(new Date(n.upd||n.created)))}</div></div>`}).join('')}</div>`:empty('Ağlına gələn ilk ideyanı yaz 💡')}`};
+
+/* --- Gündəlik plan --- */
+function pDay(n){ui.pday=addD(ui.pday,n);render()}
+function pT(id){const x=(S.plan[ui.pday]||[]).find(p=>p.id===id);x.done=!x.done;save();render()}
+function pCopy(){const p=S.plan[addD(ui.pday,-1)]||[];if(!p.length)return toast('Əvvəlki gün üçün plan yoxdur',1);const a=COL.plan();p.forEach(x=>{if(!a.some(y=>y.time===x.time&&y.title===x.title))a.push({...x,id:uid(),done:false})});save();render();toast('Plan köçürüldü ✅')}
+V.plan=()=>{const d=ui.pday,L=(S.plan[d]||[]).slice().sort((a,b)=>a.time.localeCompare(b.time)),dn=L.filter(x=>x.done).length,isT=d===today(),dt=new Date(d+'T00:00:00');
+ let nowId=null;if(isT){const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');L.forEach((x,i)=>{const e=x.end||(L[i+1]&&L[i+1].time)||'24:00';if(x.time<=hm&&hm<e)nowId=x.id})}
+ return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="btn ghost sm" onclick="pDay(-1)">◀</button><div style="text-align:center"><div style="font-size:22px;font-weight:800">${dt.getDate()} ${AYLAR[dt.getMonth()]}</div><div class="mut">${GUN[dt.getDay()]}${isT?' · Bu gün':''}</div></div><button class="btn ghost sm" onclick="pDay(1)">▶</button></div>${L.length?bar(pct(dn,L.length),dn===L.length?'okb':'')+`<div class="mut" style="text-align:center">${dn}/${L.length} tamamlandı</div>`:''}</div>
+ <div class="row" style="margin-bottom:14px"><input type="date" class="inl" value="${d}" onchange="ui.pday=this.value||today();render()">${isT?'':`<button class="btn ghost sm" onclick="ui.pday=today();render()">Bu gün</button>`}<span class="f1"></span><button class="btn ghost" onclick="pCopy()">⧉ Əvvəlki günü köçür</button><button class="btn" onclick="up('plan',null,'Plan')">+ Plan</button></div>
+ ${L.length?`<div class="list">${L.map(x=>`<div class="item ${x.done?'done':''} ${x.id===nowId?'now':''}"><input type="checkbox" ${x.done?'checked':''} onchange="pT('${x.id}')"><div style="font-weight:800;color:var(--acc2);min-width:56px">${x.time}${x.end?`<div class="mut" style="font-weight:500">${x.end}</div>`:''}</div><div class="f1"><div class="t">${esc(x.title)}</div><div class="mut">${esc(x.tag||'')}${x.id===nowId?' · <b style="color:var(--acc2)">● İndi</b>':''}</div></div><button class="ib" onclick="up('plan','${x.id}','Plan')">✏️</button><button class="ib" onclick="rm('plan','${x.id}')">🗑️</button></div>`).join('')}</div>`:empty('Bu gün üçün plan yoxdur.<br>Məs: 09:00 — Dərs · 11:00 — İş · 14:00 — Namaz · 18:00 — İdman · 21:00 — Java')}`};
+
+/* --- Sağlamlıq & Fitness --- */
+function todayEntry(){let e=S.health.find(h=>h.date===today());if(!e){e={id:uid(),created:Date.now(),date:today(),weight:'',water:'',sleep:'',workout:false,wtype:'',wmin:''};S.health.push(e)}return e}
+function hW(n){const e=todayEntry();e.water=Math.round(((+e.water||0)+n)*100)/100;save();render();if(e.water>=(+S.waterGoal||2.5)&&e.water-n<(+S.waterGoal||2.5))toast('💧 Bugünkü su hədəfinə çatdın!')}
+function hWork(){const e=todayEntry();e.workout=!e.workout;save();render();if(e.workout)toast('💪 Əla! İdman qeyd olundu.')}
+function hToday(){const e=S.health.find(h=>h.date===today());up('health',e?e.id:null,'Sağlamlıq qeydi')}
+function wChart(ws){const p=ws.slice(0,30).reverse();if(p.length<2)return'<div class="mut">Qrafik üçün ən azı 2 çəki qeydi lazımdır.</div>';
+ const v=p.map(x=>+x.weight),mn=Math.min(...v)-1,mx=Math.max(...v)+1,W=600,H=160,pts=v.map((y,i)=>[(i/(v.length-1)*W).toFixed(1),(H-(y-mn)/(mx-mn)*H).toFixed(1)]).map(q=>q.join(',')).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:170px" preserveAspectRatio="none"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${pts} ${W},${H}" fill="url(#gw)"/><polyline points="${pts}" fill="none" stroke="#60a5fa" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="row mut" style="justify-content:space-between;margin-top:6px"><span>${fmtD(p[0].date)}: <b>${v[0]} kg</b></span><span>${fmtD(p[p.length-1].date)}: <b>${v[v.length-1]} kg</b></span></div>`}
+V.health=()=>{const t=today(),H=S.health.slice().sort((a,b)=>b.date.localeCompare(a.date)),by={};H.forEach(h=>by[h.date]=h);
+ const wk=[...Array(7)].map((_,i)=>addD(t,i-6)),wDays=wk.filter(d=>by[d]?.workout).length;
+ const avg=k=>{const v=wk.map(d=>by[d]?.[k]).filter(has).map(Number);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const aw=avg('water'),as=avg('sleep'),ws=H.filter(h=>has(h.weight)),lw=ws[0],fw=ws[ws.length-1];
+ const m=t.slice(0,7),dim=+t.slice(8),mW=H.filter(h=>h.date.startsWith(m)&&h.workout).length;
+ let st=0,c=new Date();if(!by[ymd(c)]?.workout)c.setDate(c.getDate()-1);while(by[ymd(c)]?.workout){st++;c.setDate(c.getDate()-1)}
+ const td=by[t]||{},wg=+S.waterGoal||2.5,wt=+td.water||0,diff=lw&&fw&&lw!==fw?(lw.weight-fw.weight):null;
+ return `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2>Bu gün</h2><button class="btn sm" onclick="hToday()">✏️ Bugünkü qeyd</button></div>
+ <div class="row" style="margin-top:12px;justify-content:space-between"><span>💧 Su: <b>${num(wt)} / ${wg} L</b></span><span class="row" style="gap:6px"><button class="btn sm ghost" onclick="hW(.25)">+0.25 L</button><button class="btn sm ghost" onclick="hW(.5)">+0.5 L</button></span></div>${bar(pct(wt,wg),wt>=wg?'okb':'')}
+ <div class="row" style="margin-top:10px"><button class="btn ${td.workout?'':'ghost'}" onclick="hWork()">${td.workout?'✓ Bu gün idman edildi':'🏋️ Bu gün idman etdim'}</button>${has(td.sleep)?`<span class="badge">😴 ${td.sleep} saat</span>`:''}${has(td.weight)?`<span class="badge">⚖️ ${td.weight} kg</span>`:''}</div></div>
+ <div class="g4">${stat('⚖️ Son çəki',lw?lw.weight+' kg':'—','',diff!=null?(diff>0?'+':'')+diff.toFixed(1)+' kg (ilk qeyddən)':'')}${stat('🏋️ Bu həftə',wDays+'/7 gün')}${stat('📆 Aylıq davamiyyət',pct(mW,dim)+'%','',mW+' / '+dim+' gün')}${stat('🔥 İdman streak',st+' gün')}${stat('💧 Orta su (7 gün)',aw!=null?aw.toFixed(1)+' L':'—')}${stat('😴 Orta yuxu (7 gün)',as!=null?as.toFixed(1)+' saat':'—')}</div>
+ <div class="sec"><h2>Həftəlik statistika</h2></div><div class="week">${wk.map(d=>{const e=by[d]||{};return`<div class="wd ${d===t?'now':''}"><div class="mut">${GS[new Date(d+'T00:00:00').getDay()]}</div><div style="font-size:18px;margin:4px 0">${e.workout?'🏋️':'·'}</div><div>💧${has(e.water)?e.water:'-'}</div><div>😴${has(e.sleep)?e.sleep:'-'}</div></div>`}).join('')}</div>
+ <div class="sec"><h2>⚖️ Çəki dinamikası</h2></div><div class="card">${wChart(ws)}</div>
+ <div class="sec"><h2>Workout history & qeydlər</h2><button class="btn" onclick="up('health',null,'Sağlamlıq qeydi')">+ Qeyd</button></div>
+ ${H.length?`<div class="list">${H.map(e=>`<div class="item"><div style="font-size:22px">${e.workout?'🏋️':'📋'}</div><div class="f1"><div class="t">${fmtD(e.date)}${e.workout&&e.wtype?' · '+esc(e.wtype):''}${e.workout&&has(e.wmin)?' · '+e.wmin+' dəq':''}</div><div class="mut">${[has(e.weight)?'⚖️ '+e.weight+' kg':'',has(e.water)?'💧 '+e.water+' L':'',has(e.sleep)?'😴 '+e.sleep+' saat':''].filter(Boolean).join(' · ')||'—'}</div></div><button class="ib" onclick="up('health','${e.id}','Sağlamlıq qeydi')">✏️</button><button class="ib" onclick="rm('health','${e.id}')">🗑️</button></div>`).join('')}</div>`:empty('Çəki, su, yuxu və idmanını qeyd etməyə başla 💪')}`};
+
+/* --- İstəklərim --- */
+function wB(id){const w=S.wishes.find(x=>x.id===id);w.bought=!w.bought;save();render();if(w.bought&&S.budget.cats.length&&has(w.price)&&confirm('Bu alışı büdcəyə xərc kimi yazaq?'))up('exps',null,'Xərc',{amount:w.price,note:w.name,date:today()})}
+V.wish=()=>{const f=ui.wtab||'all',act=S.wishes.filter(w=>!w.bought),PR={1:['🔥 Yüksək','b-bad'],2:['Orta',''],3:['Aşağı','b-warn']};
+ const L=S.wishes.filter(w=>f==='all'?!w.bought:w.bought).sort((a,b)=>(+a.prio||2)-(+b.prio||2)||(a.date||'9999').localeCompare(b.date||'9999'));
+ return `<div class="g4" style="margin-bottom:16px">${stat('🛍️ İstəklər',act.length)}${stat('💵 Ümumi dəyər',money(act.reduce((a,w)=>a+(+w.price||0),0)))}${stat('✅ Alınıb',S.wishes.length-act.length)}</div>
+ <div class="row" style="justify-content:space-between">${tabs('wtab',[['all','İstəklər'],['bought','Alınanlar']])}<button class="btn" style="margin-bottom:14px" onclick="up('wishes',null,'İstək')">+ İstək</button></div>
+ ${L.length?`<div class="grid">${L.map(w=>{const pr=PR[w.prio||2]||PR[2],dl=w.date?dd(today(),w.date):null;return`<div class="card"${w.bought?' style="opacity:.75"':''}><div class="row" style="justify-content:space-between"><span class="badge ${pr[1]}">${pr[0]}</span><b style="font-size:18px;color:var(--acc2)">${has(w.price)?money(w.price):''}</b></div><h3 style="margin:10px 0 4px;font-size:17px">${esc(w.name)}</h3>${w.store?`<div class="mut">📍 ${esc(w.store)}</div>`:''}${w.date?`<div class="mut">📅 ${fmtD(w.date)}${!w.bought?' · '+(dl>0?dl+' gün qalıb':dl===0?'Bu gün':'Tarix keçib'):''}</div>`:''}<div class="row" style="margin-top:12px">${w.link?`<a class="btn sm ghost" style="text-decoration:none" href="${esc(url(w.link))}" target="_blank" rel="noopener">Link ↗</a>`:''}<button class="btn sm ${w.bought?'ghost':''}" onclick="wB('${w.id}')">${w.bought?'↩ Geri qaytar':'✓ Aldım'}</button><span class="f1"></span><button class="ib" onclick="up('wishes','${w.id}','İstək')">✏️</button><button class="ib" onclick="rm('wishes','${w.id}')">🗑️</button></div></div>`}).join('')}</div>`:empty(f==='all'?'Almaq istədiyin məhsulları burada saxla 🛍️':'Hələ heç nə alınmayıb.')}`};
+
+/* --- Ayarlar --- */
+function exportData(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mylife-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()}
+function importData(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!confirm('Bu cihazdakı məlumatlar backup faylı ilə əvəz olunsun?'))return;S=norm(d);save();render();toast('Import edildi ✅')}catch(e){alert('Fayl düzgün deyil.')}};r.readAsText(f);el.value=''}
+function resetAll(){if(!confirm('BÜTÜN məlumatlar silinsin?')||!confirm('Əminsən? Bu geri qaytarılmır.'))return;S=D();save();render();toast('Hər şey silindi')}
+V.set=()=>`<div class="card" style="max-width:580px"><h2 style="margin-bottom:12px">👤 Profil</h2><div class="fld"><label>Adın</label><input value="${esc(S.name||'')}" onchange="S.name=this.value.trim();save();toast('Yadda saxlanıldı')"></div><div class="fld"><label>Gündəlik su hədəfi (litr)</label><input type="number" step="0.1" value="${S.waterGoal||2.5}" onchange="S.waterGoal=+this.value||2.5;save();toast('Yadda saxlanıldı')"></div></div>
+ <div class="card" style="max-width:580px;margin-top:14px"><h2 style="margin-bottom:8px">💾 Məlumatlar və backup</h2><p class="mut" style="margin-bottom:14px">Məlumatlar bu cihazın brauzerində saxlanılır. Kompüterdən telefona keçirmək üçün: burada <b>Export</b> et → faylı telefona göndər → telefonda <b>Import</b> et. Həftədə bir backup götürmək tövsiyə olunur.</p><div class="row"><button class="btn" onclick="exportData()">⬇️ Export</button><label class="btn ghost" style="cursor:pointer">⬆️ Import<input type="file" accept=".json,application/json" hidden onchange="importData(this)"></label><button class="btn ghost" style="color:var(--bad)" onclick="resetAll()">🗑️ Hamısını sil</button></div></div>
+ <p class="mut" style="margin-top:16px">MyLife · Telefonda brauzer menyusundan "Ana ekrana əlavə et" seç — app kimi açılacaq.</p>`;
+
+/* ========== NAVİQASİYA ========== */
+let cur=(location.hash||'').slice(1)||'dash';
+function render(){if(!V[cur])cur='dash';$('#nav').innerHTML=PAGES.map(([k,i,l])=>`<button class="nav ${k===cur?'on':''}" onclick="go('${k}')"><i>${i}</i>${l}</button>`).join('');const p=PAGES.find(x=>x[0]===cur);$('#title').textContent=p[1]+' '+p[2];document.title=p[2]+' · MyLife';$('#main').innerHTML=V[cur]()}
+function go(k){cur=k;history.replaceState(null,'','#'+k);render();menu(false);scrollTo(0,0)}
+function menu(o){$('#side').classList.toggle('open',o);$('#ov').classList.toggle('on',o)}
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();menu(false)}});
+setInterval(()=>{if(['plan','dash'].includes(cur)&&!$('#modal').classList.contains('on')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))render()},60000);
+render();
+</script>
+</body>
+</html>
